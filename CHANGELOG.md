@@ -1,5 +1,11 @@
 # hono-cf-access
 
+## 0.5.1
+
+### Patch Changes
+
+- [#118](https://github.com/paveg/hono-cf-access/pull/118) [`1d3ca6a`](https://github.com/paveg/hono-cf-access/commit/1d3ca6aa7a978571a62c5f7a13dc198480ebdab3) Thanks [@paveg](https://github.com/paveg)! - No breaking changes. Build tooling moves to tsup 9, so the published `.js` and `.cjs` files are byte-identical to the previous release and only the type declarations are reshaped: type-only exports are emitted as `export type { … }`, and subpath declarations import shared types from `../index`. The exported names and types are unchanged, and `attw` reports no resolution problems. Releases are tagged on GitHub again (changesets/action v2).
+
 ## 0.5.0
 
 ### Minor Changes
