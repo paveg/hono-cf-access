@@ -393,6 +393,17 @@ describe("isIpInCidr — malformed input (mutation testing)", () => {
 		expect(isIpInCidr("ffff::1", "::/0")).toBe(true);
 	});
 
+	it("rejects addresses with more than one ::", () => {
+		expect(isIpInCidr("1::2::3", "1::2::3")).toBe(false);
+		expect(isIpInCidr("1::2::3:4:5:6", "1:0:2:0:3:4:5:6")).toBe(false);
+	});
+
+	it("rejects an IPv4 address against an IPv6 network and the reverse", () => {
+		expect(isIpInCidr("1.2.3.4", "::ffff:0:0/96")).toBe(false);
+		expect(isIpInCidr("::1", "0.0.0.0/0")).toBe(false);
+		expect(isIpInCidr("::1", "0.0.0.1")).toBe(false);
+	});
+
 	it("rejects an IPv6 prefix over 128", () => {
 		expect(isIpInCidr("::1", "::1/129")).toBe(false);
 	});

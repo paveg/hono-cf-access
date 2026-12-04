@@ -44,11 +44,8 @@ function normalizeIp(ip: string): string {
 
 /** Expand :: shorthand and return 8 groups, or null if invalid structure */
 function expandIPv6(ip: string): string[] | null {
+	// More than one :: falls through to the split below and fails there, as empty groups.
 	const halves = ip.split("::");
-	// Multiple :: are not allowed. Without this line they would still fail, as empty groups.
-	// Stryker disable next-line ConditionalExpression: equivalent, see above
-	if (halves.length > 2) return null;
-
 	if (halves.length === 2) {
 		const left = halves[0] === "" ? [] : halves[0].split(":");
 		const right = halves[1] === "" ? [] : halves[1].split(":");
@@ -114,14 +111,8 @@ export function isIpInCidr(ip: string, cidr: string): boolean {
 	const slash = normCidr.indexOf("/");
 	const network = slash === -1 ? normCidr : normCidr.substring(0, slash);
 
-	const ipIsV6 = isIPv6(normIp);
-	const cidrIsV6 = isIPv6(network);
-
-	// Cross-family mismatch. Each family's validation below would reject it too; this says so up front.
-	// Stryker disable next-line ConditionalExpression: equivalent, see above
-	if (ipIsV6 !== cidrIsV6) return false;
-
-	if (ipIsV6) {
+	// A cross-family pair fails below: each family's validation rejects the other family's address.
+	if (isIPv6(normIp)) {
 		if (slash === -1)
 			return (
 				isValidIPv6(normIp) &&
