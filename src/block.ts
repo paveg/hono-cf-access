@@ -22,7 +22,7 @@ export function createBlockMiddleware<T>(config: BlockConfig<T>) {
 	return (options: BlockOptions<T>): MiddlewareHandler => {
 		validateDenyAllowOptions(options.deny, options.allow, config.name);
 
-		const fallback = options.fallback ?? "allow";
+		const denyWithoutCf = options.fallback === "deny";
 		const norm = config.normalize ?? ((x: T[]) => x);
 		const denySet = options.deny ? new Set(norm(options.deny)) : null;
 		const allowSet = options.allow ? new Set(norm(options.allow)) : null;
@@ -33,13 +33,13 @@ export function createBlockMiddleware<T>(config: BlockConfig<T>) {
 			const instance = c.req.path;
 
 			if (!cfInfo) {
-				if (fallback === "deny") return cfUnavailableResponse(instance);
+				if (denyWithoutCf) return cfUnavailableResponse(instance);
 				return next();
 			}
 
 			const value = config.extractValue(cfInfo);
 			if (value === undefined) {
-				if (fallback === "deny") return cfUnavailableResponse(instance);
+				if (denyWithoutCf) return cfUnavailableResponse(instance);
 				return next();
 			}
 

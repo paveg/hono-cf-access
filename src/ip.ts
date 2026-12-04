@@ -45,7 +45,9 @@ function normalizeIp(ip: string): string {
 /** Expand :: shorthand and return 8 groups, or null if invalid structure */
 function expandIPv6(ip: string): string[] | null {
 	const halves = ip.split("::");
-	if (halves.length > 2) return null; // multiple :: not allowed
+	// Multiple :: are not allowed. Without this line they would still fail, as empty groups.
+	// Stryker disable next-line ConditionalExpression: equivalent, see above
+	if (halves.length > 2) return null;
 
 	if (halves.length === 2) {
 		const left = halves[0] === "" ? [] : halves[0].split(":");
@@ -63,8 +65,8 @@ function isValidIPv6(ip: string): boolean {
 	const groups = expandIPv6(ip);
 	if (!groups) return false;
 	for (const g of groups) {
-		if (g.length === 0 || g.length > 4) return false;
-		if (!/^[0-9a-fA-F]+$/.test(g)) return false;
+		// The regex also rejects empty groups.
+		if (g.length > 4 || !/^[0-9a-fA-F]+$/.test(g)) return false;
 	}
 	return true;
 }
@@ -85,11 +87,11 @@ function ipv6ToBigInt(ip: string): bigint {
 	return result;
 }
 
+/** `prefix` comes from parsePrefix, so it is already a non-negative integer. */
 function isIpv6InCidr(ip: string, network: string, prefix: number): boolean {
-	if (!Number.isInteger(prefix) || prefix < 0 || prefix > 128) return false;
+	if (prefix > 128) return false;
 	if (!isValidIPv6(ip) || !isValidIPv6(network)) return false;
 
-	if (prefix === 0) return true;
 	const shift = BigInt(128 - prefix);
 	return ipv6ToBigInt(ip) >> shift === ipv6ToBigInt(network) >> shift;
 }
@@ -115,7 +117,8 @@ export function isIpInCidr(ip: string, cidr: string): boolean {
 	const ipIsV6 = isIPv6(normIp);
 	const cidrIsV6 = isIPv6(network);
 
-	// Cross-family mismatch
+	// Cross-family mismatch. Each family's validation below would reject it too; this says so up front.
+	// Stryker disable next-line ConditionalExpression: equivalent, see above
 	if (ipIsV6 !== cidrIsV6) return false;
 
 	if (ipIsV6) {
@@ -136,7 +139,8 @@ export function isIpInCidr(ip: string, cidr: string): boolean {
 
 	if (!isValidIPv4(network)) return false;
 	const prefix = parsePrefix(normCidr.substring(slash + 1));
-	if (prefix === null || prefix < 0 || prefix > 32) return false;
+	// parsePrefix only returns non-negative integers.
+	if (prefix === null || prefix > 32) return false;
 
 	const mask = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
 	return (ipToInt(normIp) & mask) === (ipToInt(network) & mask);
