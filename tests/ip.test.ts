@@ -335,3 +335,76 @@ describe("isIpAllowed", () => {
 		expect(isIpAllowed("172.16.0.1", ["2001:db8::/32", "10.0.0.0/8"])).toBe(false);
 	});
 });
+
+describe("isIpInCidr — malformed input (mutation testing)", () => {
+	it("rejects an IPv4 address with an empty part", () => {
+		expect(isIpInCidr("10..0.1", "10.0.0.0/8")).toBe(false);
+	});
+
+	it("rejects an IPv4 network with a non-numeric part", () => {
+		expect(isIpInCidr("10.0.0.1", "10.0.0.zz/8")).toBe(false);
+	});
+
+	it("rejects an IPv4 prefix over 32", () => {
+		expect(isIpInCidr("10.0.0.1", "10.0.0.1/33")).toBe(false);
+	});
+
+	it("only maps the ::ffff: prefix to IPv4, not any 7 leading characters", () => {
+		expect(isIpInCidr("xxxxxxx1.2.3.4", "1.2.3.4")).toBe(false);
+	});
+
+	it("keeps ::ffff: followed by a non-IPv4 value as IPv6", () => {
+		expect(isIpInCidr("::ffff:abcd", "::ffff:abcd")).toBe(true);
+		expect(isIpInCidr("::ffff:abcd", "0.0.171.205")).toBe(false);
+	});
+
+	it("matches the same IPv6 address written two ways, without a prefix", () => {
+		expect(isIpInCidr("2001:db8::1", "2001:DB8:0:0::1")).toBe(true);
+		expect(isIpInCidr("2001:db8::1", "2001:db8::2")).toBe(false);
+	});
+
+	it("splits groups after :: on colons, not per character", () => {
+		expect(isIpInCidr("::12", "::1:2")).toBe(false);
+		expect(isIpInCidr("1::", "1:0:0:0:0:0:0:0")).toBe(true);
+	});
+
+	it("accepts :: standing for zero groups (lenient)", () => {
+		expect(isIpInCidr("1:2:3:4::5:6:7:8", "1:2:3:4:5:6:7:8")).toBe(true);
+	});
+
+	it("rejects IPv6 addresses with too few groups", () => {
+		expect(isIpInCidr("1:2:3", "1:2:3")).toBe(false);
+		expect(isIpInCidr("1:2:3", "1:2:3/64")).toBe(false);
+		expect(isIpInCidr("::1", "1:2:3/64")).toBe(false);
+	});
+
+	it("rejects IPv6 groups longer than 4 digits or with non-hex characters", () => {
+		expect(isIpInCidr("12345::1", "12345::1")).toBe(false);
+		expect(isIpInCidr("zz1::1", "zz1::1")).toBe(false);
+		expect(isIpInCidr("1zz::1", "1zz::1")).toBe(false);
+	});
+
+	it("rejects an invalid IPv6 address even when its value equals a valid one", () => {
+		expect(isIpInCidr("::12345", "::1:2345")).toBe(false);
+		expect(isIpInCidr("::1:2345", "::12345")).toBe(false);
+	});
+
+	it("matches every IPv6 address with /0", () => {
+		expect(isIpInCidr("ffff::1", "::/0")).toBe(true);
+	});
+
+	it("rejects addresses with more than one ::", () => {
+		expect(isIpInCidr("1::2::3", "1::2::3")).toBe(false);
+		expect(isIpInCidr("1::2::3:4:5:6", "1:0:2:0:3:4:5:6")).toBe(false);
+	});
+
+	it("rejects an IPv4 address against an IPv6 network and the reverse", () => {
+		expect(isIpInCidr("1.2.3.4", "::ffff:0:0/96")).toBe(false);
+		expect(isIpInCidr("::1", "0.0.0.0/0")).toBe(false);
+		expect(isIpInCidr("::1", "0.0.0.1")).toBe(false);
+	});
+
+	it("rejects an IPv6 prefix over 128", () => {
+		expect(isIpInCidr("::1", "::1/129")).toBe(false);
+	});
+});

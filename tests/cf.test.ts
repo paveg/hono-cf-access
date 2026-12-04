@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { extractCfInfo } from "../src/cf";
+import { ensureCfInfo, extractCfInfo } from "../src/cf";
+import { maintenance } from "../src/maintenance";
 import { createCfRequest } from "./helpers/mock-cf";
 
 describe("extractCfInfo", () => {
@@ -108,5 +109,27 @@ describe("extractCfInfo", () => {
 			const body = await res.json();
 			expect(body.country).toBe("JP");
 		});
+	});
+});
+
+describe("ensureCfInfo", () => {
+	it("keeps cfInfo set by a preceding middleware", async () => {
+		const app = new Hono();
+		const preset = { country: "JP" };
+		app.use("*", async (c, next) => {
+			c.set("cfInfo", preset);
+			await next();
+		});
+		app.get("/test", (c) => c.json({ same: ensureCfInfo(c) === preset, info: c.get("cfInfo") }));
+		const res = await app.request(createCfRequest("/test", { country: "us", asn: 1 }));
+		expect(await res.json()).toEqual({ same: true, info: { country: "JP" } });
+	});
+
+	it("is set by maintenance when it lets the request through", async () => {
+		const app = new Hono();
+		app.use("*", maintenance({ enabled: false }));
+		app.get("/test", (c) => c.json(c.get("cfInfo") ?? null));
+		const res = await app.request(createCfRequest("/test", { country: "jp" }));
+		expect(await res.json()).toMatchObject({ country: "JP" });
 	});
 });
