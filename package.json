@@ -26,7 +26,7 @@
 		"build": "tsup",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"mutation": "stryker run",
+		"mutation": "mutator",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"knip": "knip",
@@ -83,15 +83,13 @@
 		"@changesets/changelog-github": "1.0.1",
 		"@changesets/cli": "^3.0.3",
 		"@cloudflare/workers-types": "^4.0.0",
-		"@stryker-mutator/core": "10.1.1",
-		"@stryker-mutator/typescript-checker": "10.1.1",
-		"@stryker-mutator/vitest-runner": "10.1.1",
-		"@vitest/coverage-v8": "^4.1.12",
+		"@mizchi/mutator": "0.5.7",
+		"@vitest/coverage-v8": "^5.1.2",
 		"hono": "^4.13.7",
 		"knip": "6.44.1",
 		"lefthook": "2.2.1",
 		"tsup": "^9.0.0",
 		"typescript": "^6.0.3",
-		"vitest": "^4.1.12"
+		"vitest": "^5.1.2"
 	}
 }
