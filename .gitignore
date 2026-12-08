@@ -3,5 +3,4 @@ dist
 *.tsbuildinfo
 coverage
 docs/superpowers/
-reports/
-.stryker-tmp/
+.mutator/
