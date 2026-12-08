@@ -1,5 +1,11 @@
 # hono-cf-access
 
+## 0.5.2
+
+### Patch Changes
+
+- [#125](https://github.com/paveg/hono-cf-access/pull/125) [`d2d247d`](https://github.com/paveg/hono-cf-access/commit/d2d247da9b6f3f8da50f25db3699fffdab405668) Thanks [@paveg](https://github.com/paveg)! - No breaking changes. Hono 5.0.0 is supported: the existing peer range `hono >=4.13.7` already admits it, and CI now tests against `hono@^5` instead of the 5.0.0 release candidate.
+
 ## 0.5.1
 
 ### Patch Changes
