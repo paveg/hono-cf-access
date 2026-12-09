@@ -1,5 +1,11 @@
 # hono-cf-access
 
+## 0.5.3
+
+### Patch Changes
+
+- [#128](https://github.com/paveg/hono-cf-access/pull/128) [`775c563`](https://github.com/paveg/hono-cf-access/commit/775c5637836603d4d027a2aa48e4a97799cee247) Thanks [@paveg](https://github.com/paveg)! - No breaking changes. The package no longer ships `.js.map` / `.cjs.map` source maps, matching hono-problem-details. The install shrinks from 87.6 kB to 41.6 kB unpacked, 16.4 kB to 10.3 kB packed. The JavaScript that apps bundle is byte-for-byte the same apart from the removed `//# sourceMappingURL` comments.
+
 ## 0.5.2
 
 ### Patch Changes
