@@ -31,7 +31,7 @@ Important scope boundary: this library performs **authorization based on Cloudfl
 ## Optional
 
 - [LICENSE](https://github.com/paveg/hono-cf-access/blob/main/LICENSE): MIT
-- [biome.json](https://github.com/paveg/hono-cf-access/blob/main/biome.json): Biome lint / format configuration
+- [.oxlintrc.json](https://github.com/paveg/hono-cf-access/blob/main/.oxlintrc.json) / [.oxfmtrc.json](https://github.com/paveg/hono-cf-access/blob/main/.oxfmtrc.json): oxlint / oxfmt configuration
 - [tsup.config.ts](https://github.com/paveg/hono-cf-access/blob/main/tsup.config.ts): Build configuration (dual ESM / CJS output)
 - [vitest.config.ts](https://github.com/paveg/hono-cf-access/blob/main/vitest.config.ts): Test runner configuration
 - [tests/](https://github.com/paveg/hono-cf-access/tree/main/tests): Vitest test suite covering middlewares, IP matching, and error responses

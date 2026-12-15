@@ -1,4 +1,5 @@
 import type { MiddlewareHandler } from "hono";
+
 import { createBlockMiddleware } from "./block";
 import { countryDeniedResponse } from "./errors";
 import type { CountryBlockOptions } from "./types";

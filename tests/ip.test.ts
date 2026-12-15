@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { ipToInt, isIpAllowed, isIpInCidr } from "../src/ip";
 
 describe("ipToInt", () => {

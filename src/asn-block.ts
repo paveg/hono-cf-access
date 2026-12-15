@@ -1,4 +1,5 @@
 import type { MiddlewareHandler } from "hono";
+
 import { createBlockMiddleware } from "./block";
 import { asnDeniedResponse } from "./errors";
 import type { AsnBlockOptions } from "./types";

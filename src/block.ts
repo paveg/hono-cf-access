@@ -1,4 +1,5 @@
 import type { Context, MiddlewareHandler } from "hono";
+
 import { ensureCfInfo } from "./cf";
 import { type BlockMiddlewareName, cfUnavailableResponse } from "./errors";
 import type { CfInfo } from "./types";
