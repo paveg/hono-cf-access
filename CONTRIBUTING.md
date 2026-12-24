@@ -24,6 +24,9 @@ pnpm install
 
 ## Workflow
 
+Before you propose an option, an export or a dependency, read the
+[principles](docs/principles.md).
+
 1. Fork the repository
 2. Create a branch from `main`
 3. **Write tests first** (TDD: Red → Green → Refactor)
