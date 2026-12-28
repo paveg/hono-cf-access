@@ -89,7 +89,7 @@
 		"oxfmt": "0.82.0",
 		"oxlint": "1.97.0",
 		"tsup": "^9.0.0",
-		"typescript": "^6.0.3",
+		"typescript": "^7.1.2",
 		"vitest": "^5.1.2"
 	}
 }
